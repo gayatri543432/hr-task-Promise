@@ -1,6 +1,9 @@
 const cl=console.log
+const spinner=document.getElementById('spinner')
+
 
 function hrCall(){
+    spinner.classList.remove('d-none')
     return new Promise((resolve,reject)=>{
         setTimeout(()=>{
             let success=Math.random()>.5
@@ -16,6 +19,8 @@ function hrCall(){
 }
 
 function firstTech(){
+    spinner.classList.remove('d-none')
+
     return new Promise((resolve,reject)=>{
         setTimeout(()=>{
             let success=Math.random()>.5;
@@ -31,6 +36,8 @@ function firstTech(){
 }
 
 function SecondTech(){
+    spinner.classList.remove('d-none')
+
     return new Promise((resolve,reject)=>{
         setTimeout(()=>{
             let success=Math.random()>.5
@@ -46,6 +53,8 @@ function SecondTech(){
 }
 
 function finalRound(){
+    spinner.classList.remove('d-none')
+
     return new Promise((resolve,reject)=>{
         setTimeout(()=>{
             let success =Math.random()>.5
@@ -83,3 +92,8 @@ hrCall()
             timer:3000
         })
     })
+    .finally(()=>{
+    spinner.classList.add('d-none')
+
+    }
+    )
